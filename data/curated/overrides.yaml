@@ -1,0 +1,41 @@
+tools:
+  - full_name: "samotracio/skykatana"
+    primary_domain: "surveys-catalogs"
+    secondary_domains: ["cosmology-lss"]
+    stack_layer: "L1"
+    is_astro_core: true
+    ecosystems: ["Rubin/LSST", "HEALPix/Spherical", "Astropy", "Jupyter"]
+    readthedocs_url: "https://skykatana.readthedocs.io/en/latest/"
+    tags: ["spatial-mask", "healsparse", "rubin-dp2", "survey-footprint"]
+
+  - full_name: "samotracio/nugundam"
+    primary_domain: "cosmology-lss"
+    secondary_domains: ["surveys-catalogs"]
+    stack_layer: "L4"
+    is_astro_core: true
+    ecosystems: ["C++/Fortran/HPC", "Jupyter"]
+    readthedocs_url: "https://nugundam.readthedocs.io/en/latest/"
+    tags: ["correlation-function", "2pcf", "large-scale-structure", "openmp"]
+
+  - full_name: "mardom/Pontifex"
+    primary_domain: "galaxies-sed"
+    secondary_domains: ["astrostatistics-ml", "cosmology-lss"]
+    stack_layer: "L4"
+    is_astro_core: true
+    ecosystems: ["Rubin/LSST", "LSST-DESC"]
+    tags: ["photo-z", "harmonization", "photometric-redshift"]
+
+  - full_name: "mardom/dp2-skykatana-mask"
+    primary_domain: "surveys-catalogs"
+    secondary_domains: ["cosmology-lss"]
+    stack_layer: "L1"
+    is_astro_core: true
+    ecosystems: ["Rubin/LSST", "HEALPix/Spherical"]
+    tags: ["rubin-dp2", "skykatana", "mask-guidelines"]
+
+  - full_name: "mardom/mcp-astro"
+    primary_domain: "computing-ai-infra"
+    secondary_domains: ["surveys-catalogs"]
+    stack_layer: "L0"
+    is_astro_core: true
+    tags: ["mcp", "astronomy-ai", "astropy"]

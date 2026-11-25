@@ -1,0 +1,711 @@
+version: "1.0"
+
+domains:
+  - id: cosmology-lss
+    name: "Cosmology & Large-Scale Structure"
+    short_name: "Cosmology & LSS"
+    color: "#38bdf8"
+    description: "Cosmic microwave background, weak/strong gravitational lensing, galaxy clustering, correlation functions, power spectra, Fisher forecasts, and cosmological parameter estimation."
+    org_hints:
+      - LSSTDESC
+      - CosmoLike
+      - CosmoObs
+      - cosmostat
+      - cmbant
+      - cobaya
+    topic_hints:
+      - cosmology
+      - weak-lensing
+      - strong-lensing
+      - gravitational-lensing
+      - large-scale-structure
+      - cmb
+      - dark-energy
+      - dark-matter
+      - correlation-function
+      - power-spectrum
+    keywords:
+      - cosmology
+      - cosmological
+      - weak lensing
+      - strong lensing
+      - gravitational lens
+      - cosmic shear
+      - large-scale structure
+      - correlation function
+      - two-point
+      - 2pcf
+      - 3pcf
+      - power spectrum
+      - bispectrum
+      - dark energy
+      - dark matter
+      - cmb
+      - cosmic microwave
+      - bao
+      - baryon acoustic
+      - boltzmann
+      - camb
+      - classy
+      - ccl
+      - pyccl
+      - cobaya
+      - cosmosis
+      - sacc
+      - treecorr
+      - nugundam
+      - dtfe
+      - void
+      - halo mass function
+      - fisher
+      - matter pdf
+      - large deviation theory
+      - hubble
+      - redshift-space
+      - rsd
+      - limber
+      - spherical harmonic
+      - namaster
+      - healpix
+
+  - id: galaxies-sed
+    name: "Galaxies, SED & Photo-z"
+    short_name: "Galaxies & Photo-z"
+    color: "#c084fc"
+    description: "Galaxy evolution, spectral energy distribution (SED) fitting, photometric redshifts, stellar populations, AGN hosts, galaxy morphology, and scaling relations."
+    org_hints:
+      - bagpipes
+      - prospector
+      - rail
+    topic_hints:
+      - galaxies
+      - photo-z
+      - photometric-redshift
+      - sed-fitting
+      - agn
+      - stellar-populations
+    keywords:
+      - galaxy
+      - galaxies
+      - photometric redshift
+      - photo-z
+      - photoz
+      - sed fitting
+      - spectral energy distribution
+      - stellar population
+      - star formation
+      - agn
+      - quasar
+      - morphology
+      - sersic
+      - luminosity function
+      - stellar mass
+      - cigale
+      - prospector
+      - bagpipes
+      - lephare
+      - eazy
+      - rail
+      - bpz
+      - grahs
+      - grahsp
+      - pontifex
+      - dust attenuation
+      - nebular
+      - redshift estimation
+      - color-magnitude
+
+  - id: simulations-theory
+    name: "Simulations, Hydro & Synthetic Skies"
+    short_name: "Simulations & Theory"
+    color: "#f472b6"
+    description: "N-body & cosmological hydrodynamical simulations, SPH/AMR analysis, halo/subhalo finders, mock catalogs, synthetic galaxy images, and forward-modeled sky surveys."
+    org_hints:
+      - illustristng
+      - yt-project
+      - GalSim-developers
+      - pynbody
+      - swiftsim
+    topic_hints:
+      - n-body
+      - hydrodynamics
+      - simulation
+      - mock-catalog
+      - synthetic-observations
+      - sph
+    keywords:
+      - n-body
+      - nbody
+      - hydrodynamical
+      - hydrodynamic
+      - sph
+      - smoothed particle
+      - amr
+      - simulation
+      - simulations
+      - illustris
+      - illustristng
+      - eagle
+      - gadget
+      - arepo
+      - gizmo
+      - ramses
+      - swift
+      - rockstar
+      - subfind
+      - halo finder
+      - merger tree
+      - lightcone
+      - mock catalog
+      - synthetic
+      - galsim
+      - forward model
+      - temet
+      - pynbody
+      - yt
+      - snapshot
+      - initial conditions
+      - particle
+      - mhd
+      - magnetohydrodynamic
+      - turbulence
+
+  - id: surveys-catalogs
+    name: "Surveys, Masks & Catalog Infrastructure"
+    short_name: "Surveys & Catalogs"
+    color: "#34d399"
+    description: "Astronomical survey footprints, spatial masks, HEALPix/MOC/HIPS tiling, cross-matching, Virtual Observatory (IVOA/TAP/ADQL), Rubin LSST Butler/DP0/DP2, and sky catalogs."
+    org_hints:
+      - lsst
+      - lsst-dm
+      - rubin-dp0
+      - astropy
+      - cds-astro
+      - lincc-frameworks
+      - lincc-frameworks-mask-incubator
+    topic_hints:
+      - lsst
+      - rubin
+      - survey
+      - catalog
+      - crossmatch
+      - healpix
+      - virtual-observatory
+      - fits
+    keywords:
+      - survey
+      - footprint
+      - spatial mask
+      - skykatana
+      - mask
+      - healpix
+      - healsparse
+      - moc
+      - hips
+      - lsst
+      - rubin
+      - dp0
+      - dp2
+      - butler
+      - qserv
+      - tap
+      - adql
+      - vo
+      - virtual observatory
+      - astroquery
+      - gaia
+      - sdss
+      - hsc
+      - des
+      - desi
+      - euclid
+      - crossmatch
+      - cross-match
+      - catalog
+      - catalogue
+      - fits
+      - parquet
+      - votable
+      - wcs
+      - astrometry
+      - spherical geometry
+      - sky region
+
+  - id: imaging-photometry
+    name: "Imaging, PSF & Photometry"
+    short_name: "Imaging & Photometry"
+    color: "#fbbf24"
+    description: "Image reduction, PSF estimation, source extraction, deblending, crowded-field & forced photometry, aperture/PSF photometry, image coaddition, and artifact detection."
+    org_hints:
+      - astropy
+      - spacetelescope
+    topic_hints:
+      - photometry
+      - psf
+      - astrometry
+      - image-processing
+      - deblending
+      - source-detection
+    keywords:
+      - photometry
+      - photometric
+      - psf
+      - point spread function
+      - sextractor
+      - sep
+      - source extraction
+      - deblending
+      - scarlet
+      - coadd
+      - stack
+      - cutout
+      - calibration
+      - flat field
+      - bias
+      - cosmic ray
+      - aperture
+      - zero point
+      - zeropoint
+      - color term
+      - ccd
+      - detector
+      - image subtraction
+      - difference imaging
+      - alard
+      - hotpants
+      - zogy
+      - piff
+      - psfex
+      - galfit
+      - statmorph
+      - photutils
+      - tractor
+      - blending
+      - astrometric
+
+  - id: spectroscopy-radiation
+    name: "Spectroscopy & Radiative Transfer"
+    short_name: "Spectroscopy & Radiation"
+    color: "#fb7185"
+    description: "1D/IFU spectral reduction, line fitting, photoionization, radiative transfer, opacity/cooling tables, atomic/molecular line lists, and X-ray/radio/sub-mm spectroscopy."
+    org_hints:
+      - specutils
+    topic_hints:
+      - spectroscopy
+      - radiative-transfer
+      - spectra
+      - photoionization
+      - spectral-fitting
+    keywords:
+      - spectroscopy
+      - spectroscopic
+      - spectrum
+      - spectra
+      - ifu
+      - integral field
+      - radiative transfer
+      - radiation
+      - photoionization
+      - photo-ionisation
+      - cloudy
+      - py4radiation
+      - starburst99
+      - emission line
+      - absorption line
+      - continuum
+      - equivalent width
+      - radial velocity
+      - redshift measurement
+      - template fitting
+      - specutils
+      - ppxf
+      - x-ray
+      - chandra
+      - xmm
+      - radio astronomy
+      - interferometer
+      - visibility
+      - alma
+      - casa
+      - uv-coverage
+
+  - id: time-domain-transients
+    name: "Time-Domain, Transients & Multi-Messenger"
+    short_name: "Time-Domain & Transients"
+    color: "#f97316"
+    description: "Light curves, transient brokers, alert streams, supernovae, gravitational waves, follow-up coordination, microlensing, variable stars, and rapid cadence analysis."
+    org_hints:
+      - toros-astro
+      - antares
+      - fink-broker
+      - alerce
+      - skyportal
+    topic_hints:
+      - transients
+      - time-domain
+      - lightcurve
+      - supernova
+      - gravitational-waves
+      - multi-messenger
+    keywords:
+      - transient
+      - transients
+      - time-domain
+      - time domain
+      - light curve
+      - lightcurve
+      - supernova
+      - supernovae
+      - kilonova
+      - gravitational wave
+      - ligo
+      - virgo
+      - multi-messenger
+      - multimessenger
+      - alert
+      - broker
+      - fink
+      - alerce
+      - antares
+      - lasair
+      - ztf
+      - toros
+      - variable star
+      - periodogram
+      - lomb-scargle
+      - microlensing
+      - tidal disruption
+      - tde
+      - grb
+      - gamma-ray burst
+      - follow-up
+      - cadence
+      - observation planning
+
+  - id: stars-exoplanets-solar
+    name: "Stars, Exoplanets & Solar System"
+    short_name: "Stars, Exoplanets & Solar"
+    color: "#a3e635"
+    description: "Stellar astrophysics, isochrones, galactic dynamics, orbits, N-body planetary dynamics, exoplanet transits/RVs, asteroids, comets, and solar system ephemerides."
+    org_hints:
+      - lsst-sssc
+      - exoplanet-dev
+    topic_hints:
+      - exoplanets
+      - stellar-astrophysics
+      - solar-system
+      - galactic-dynamics
+      - orbits
+      - asteroids
+    keywords:
+      - exoplanet
+      - exoplanets
+      - transit
+      - radial velocity
+      - stellar
+      - star cluster
+      - isochrone
+      - hr diagram
+      - galactic dynamics
+      - dynamigal
+      - orbit
+      - orbital
+      - ephemeris
+      - ephemerides
+      - asteroid
+      - comet
+      - minor planet
+      - solar system
+      - neo
+      - keplerian
+      - rebound
+      - mesa
+      - asteroseismology
+      - binary star
+      - white dwarf
+      - pulsar
+      - milky way
+      - gaia dr
+
+  - id: astrostatistics-ml
+    name: "Astrostatistics, Inference & ML"
+    short_name: "Astrostats & ML"
+    color: "#818cf8"
+    description: "Bayesian inference, MCMC, nested sampling, simulation-based inference (SBI), normalizing flows, Gaussian processes, emulation, and scientific machine learning."
+    org_hints:
+      - dfm
+      - joshspeagle
+      - JohannesBuchner
+    topic_hints:
+      - bayesian-inference
+      - mcmc
+      - nested-sampling
+      - astrostatistics
+      - simulation-based-inference
+      - machine-learning
+    keywords:
+      - bayesian
+      - mcmc
+      - markov chain
+      - nested sampling
+      - dynesty
+      - emcee
+      - ultranest
+      - multinest
+      - posterior
+      - likelihood
+      - simulation-based inference
+      - sbi
+      - normalizing flow
+      - gaussian process
+      - emulator
+      - surrogate
+      - astrostatistics
+      - inference
+      - hamiltonian monte carlo
+      - nuts
+      - variational inference
+      - jax
+      - numpyro
+      - pymc
+      - stan
+      - neural network
+      - deep learning
+      - diffusion model
+      - transformer
+      - graph neural
+      - anomaly detection
+      - clustering
+      - dimensionality reduction
+
+  - id: visualization-education
+    name: "Visualization, Notebooks & Education"
+    short_name: "Visualization & Education"
+    color: "#2dd4bf"
+    description: "Interactive sky viewers, scientific plotting, 3D volume/catalog visualization, Jupyter tutorials, astrostatistics schools, and teaching materials."
+    org_hints:
+      - mardomAstrostatisticsSchool
+      - glue-viz
+      - WorldWideTelescope
+    topic_hints:
+      - visualization
+      - jupyter
+      - education
+      - tutorial
+      - plotting
+      - sky-viewer
+    keywords:
+      - visualization
+      - visualisation
+      - plotting
+      - plot
+      - interactive viewer
+      - sky viewer
+      - aladin
+      - firefly
+      - glue
+      - corner plot
+      - contour
+      - 3d render
+      - volume rendering
+      - school
+      - workshop
+      - lecture
+      - course
+      - tutorial
+      - bootcamp
+      - educational
+      - notebook
+      - jupyterlite
+      - dashboard
+      - color map
+      - colormap
+
+  - id: computing-ai-infra
+    name: "Astro-Computing, Workflows & AI Agents"
+    short_name: "Computing & AI Infra"
+    color: "#94a3b8"
+    description: "Scientific workflow engines, reproducible containers, HPC/GPU acceleration, MCP servers, AI research assistants, and general developer/computing infrastructure."
+    org_hints:
+      - lincc-hub
+    topic_hints:
+      - mcp
+      - workflow
+      - reproducibility
+      - hpc
+      - ai-agents
+      - container
+    keywords:
+      - mcp
+      - model context protocol
+      - workflow
+      - pipeline
+      - reproducible
+      - reproducibility
+      - container
+      - docker
+      - singularity
+      - apptainer
+      - dask
+      - ray
+      - mpi
+      - cuda
+      - gpu
+      - rust
+      - agent
+      - llm
+      - cli
+      - benchmark
+      - packaging
+
+layers:
+  - id: L0
+    level: 0
+    slug: foundation
+    name: "L0 · Foundation, HPC & AI Infra"
+    short_name: "L0 Foundation"
+    description: "Core numerical libraries, HPC/GPU runtimes, containers, workflow engines, and AI/MCP infrastructure."
+    keywords:
+      - mpi
+      - cuda
+      - gpu
+      - cython
+      - pybind11
+      - rust
+      - docker
+      - container
+      - workflow
+      - mcp
+      - server
+      - framework
+      - array
+      - kernel
+  - id: L1
+    level: 1
+    slug: data-surveys
+    name: "L1 · Data Access, Surveys & Masks"
+    short_name: "L1 Surveys & Data"
+    description: "Archive queries, VO/TAP clients, survey footprints, spatial masks, FITS/Parquet I/O, and cross-matching."
+    keywords:
+      - archive
+      - query
+      - tap
+      - adql
+      - catalog
+      - mask
+      - footprint
+      - healpix
+      - fits
+      - crossmatch
+      - butler
+      - download
+      - broker
+      - ingest
+  - id: L2
+    level: 2
+    slug: reduction-imaging
+    name: "L2 · Reduction, Imaging & Calibration"
+    short_name: "L2 Reduction & Imaging"
+    description: "CCD/spectral reduction, PSF modeling, astrometry, photometry, deblending, and image subtraction."
+    keywords:
+      - reduction
+      - calibrate
+      - calibration
+      - photometry
+      - astrometry
+      - psf
+      - deblend
+      - coadd
+      - cutout
+      - subtraction
+      - extraction
+      - spectrum
+      - pipeline
+  - id: L3
+    level: 3
+    slug: simulation-modeling
+    name: "L3 · Simulation & Forward Modeling"
+    short_name: "L3 Simulation & Modeling"
+    description: "N-body/hydro simulations, radiative transfer, synthetic skies, mocks, and physical forward models."
+    keywords:
+      - simulation
+      - simulate
+      - n-body
+      - hydro
+      - radiative transfer
+      - photoionization
+      - synthetic
+      - mock
+      - forward model
+      - lightcone
+      - halo
+      - emulator
+      - theory
+      - boltzmann
+  - id: L4
+    level: 4
+    slug: analysis-inference
+    name: "L4 · Science Analysis & Inference"
+    short_name: "L4 Analysis & Inference"
+    description: "Correlation functions, SED/photo-z fitting, Bayesian/MCMC/SBI inference, ML models, and parameter estimation."
+    keywords:
+      - inference
+      - bayesian
+      - mcmc
+      - nested sampling
+      - fitting
+      - fit
+      - correlation
+      - power spectrum
+      - photo-z
+      - sed
+      - classification
+      - estimator
+      - likelihood
+      - analysis
+      - statistics
+      - detection
+  - id: L5
+    level: 5
+    slug: visualization-education
+    name: "L5 · Visualization & Education"
+    short_name: "L5 Viz & Education"
+    description: "Interactive viewers, plotting libraries, dashboards, Jupyter notebooks, tutorials, and teaching schools."
+    keywords:
+      - visualization
+      - viewer
+      - plot
+      - plotting
+      - dashboard
+      - tutorial
+      - school
+      - course
+      - lecture
+      - workshop
+      - notebook
+      - education
+      - interactive
+
+ecosystems:
+  - name: "Astropy"
+    keywords: ["astropy", "photutils", "specutils", "astroquery", "reproject"]
+  - name: "Rubin/LSST"
+    keywords: ["lsst", "rubin", "dp0", "dp2", "butler", "daf_butler", "firefly", "skykatana"]
+  - name: "LSST-DESC"
+    keywords: ["lsstdesc", "pyccl", "ccl", "sacc", "rail", "treecorr", "txpipe", "tjpcov", "gcr"]
+  - name: "HEALPix/Spherical"
+    keywords: ["healpix", "healpy", "healsparse", "mocpy", "astropy-healpix", "ducc"]
+  - name: "JAX"
+    keywords: ["jax", "jaxlib", "flax", "optax", "numpyro", "equinox", "diffrax"]
+  - name: "PyTorch"
+    keywords: ["pytorch", "torch", "lightning", "sbi"]
+  - name: "Julia"
+    keywords: ["julia", ".jl"]
+  - name: "C++/Fortran/HPC"
+    keywords: ["c++", "cmake", "fortran", "openmp", "mpi", "cuda", "cython", "pybind11"]
+  - name: "Jupyter"
+    keywords: ["jupyter", "notebook", "ipynb", "colab", "binder"]
+  - name: "R"
+    keywords: ["cran", "tidyverse", "shiny"]
+  - name: "Rust"
+    keywords: ["cargo", "rust", "pyo3"]

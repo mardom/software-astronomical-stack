@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mardom/software-astronomical-stack/schema/tool.schema.json",
+  "title": "Astronomical Software Stack Community Contribution Schema",
+  "description": "Schema for YAML files in data/curated/*.yaml that add or override tool entries.",
+  "type": "object",
+  "required": ["tools"],
+  "properties": {
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["full_name"],
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "description": "Canonical owner/repo identifier on GitHub (e.g., samotracio/skykatana)."
+          },
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "description": { "type": "string" },
+          "primary_domain": {
+            "type": "string",
+            "enum": [
+              "cosmology-lss",
+              "galaxies-sed",
+              "simulations-theory",
+              "surveys-catalogs",
+              "imaging-photometry",
+              "spectroscopy-radiation",
+              "time-domain-transients",
+              "stars-exoplanets-solar",
+              "astrostatistics-ml",
+              "visualization-education",
+              "computing-ai-infra"
+            ]
+          },
+          "secondary_domains": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "enum": [
+                "cosmology-lss",
+                "galaxies-sed",
+                "simulations-theory",
+                "surveys-catalogs",
+                "imaging-photometry",
+                "spectroscopy-radiation",
+                "time-domain-transients",
+                "stars-exoplanets-solar",
+                "astrostatistics-ml",
+                "visualization-education",
+                "computing-ai-infra"
+              ]
+            }
+          },
+          "stack_layer": {
+            "type": "string",
+            "enum": ["L0", "L1", "L2", "L3", "L4", "L5"]
+          },
+          "is_astro_core": { "type": "boolean" },
+          "ecosystems": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "readthedocs_url": { "type": "string", "format": "uri" },
+          "docs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "url", "kind"],
+              "properties": {
+                "label": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "kind": {
+                  "type": "string",
+                  "enum": ["readthedocs", "docs_site", "github_docs", "api_spec", "homepage"]
+                }
+              }
+            }
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {
+                "title": { "type": "string" },
+                "authors": { "type": "array", "items": { "type": "string" } },
+                "year": { "type": "integer" },
+                "doi": { "type": "string" },
+                "arxiv_id": { "type": "string" },
+                "ads_bibcode": { "type": "string" },
+                "ascl_id": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "bibtex": { "type": "string" }
+              }
+            }
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "url", "kind"],
+              "properties": {
+                "label": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "kind": {
+                  "type": "string",
+                  "enum": ["examples_dir", "notebooks_dir", "tutorials_dir", "colab", "binder", "demo"]
+                }
+              }
+            }
+          },
+          "quickstart_snippet": { "type": "string" },
+          "related_tools": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+name: Add or Update Astronomical Tool
+description: Propose a new astronomical software repository or enrich docs/papers/classification for an existing entry.
+title: "[Tool]: "
+labels: ["catalog-contribution"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository (owner/repo)
+      description: Canonical upstream owner/repository name.
+      placeholder: "e.g., samotracio/skykatana"
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Primary Science Domain
+      options:
+        - cosmology-lss
+        - galaxies-sed
+        - simulations-theory
+        - surveys-catalogs
+        - imaging-photometry
+        - spectroscopy-radiation
+        - time-domain-transients
+        - stars-exoplanets-solar
+        - astrostatistics-ml
+        - visualization-education
+        - computing-ai-infra
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Stack Layer
+      options:
+        - L0 (Foundation & HPC)
+        - L1 (Data Access & Masks)
+        - L2 (Reduction & Imaging)
+        - L3 (Simulation & Modeling)
+        - L4 (Analysis & Inference)
+        - L5 (Visualization & Education)
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: ReadTheDocs or Documentation URL
+      placeholder: "https://..."
+  - type: input
+    id: paper
+    attributes:
+      label: Related Paper (arXiv ID, DOI, or ADS URL)
+      placeholder: "e.g., https://arxiv.org/abs/..."
+  - type: textarea
+    id: notes
+    attributes:
+      label: Description, Examples, or Notes
+      placeholder: Briefly describe what the tool does and link any tutorials/notebooks.

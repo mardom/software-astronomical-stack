@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "astro-stack"
+version = "0.1.0"
+description = "Open-source Astronomical Software Stack census, interactive constellation graph, and MCP server."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Mariano Javier de Leon Dominguez Romero" },
+]
+dependencies = [
+  "pydantic>=2.7",
+  "pyyaml>=6.0",
+  "mcp>=1.2",
+  "jsonschema>=4.22",
+  "click>=8.1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+astro-stack = "astro_stack.cli:main"
+astro-stack-mcp = "astro_stack.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/astro_stack"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
