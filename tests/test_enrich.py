@@ -11,6 +11,7 @@ from astro_stack.enrich import (
     extract_examples,
     extract_quickstart_snippet,
 )
+from astro_stack.github_harvest import build_query
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -109,3 +110,13 @@ def test_classify_tool_domains_and_layers():
     assert layer == "L1"
     assert "Rubin/LSST" in ecos
     assert "HEALPix/Spherical" in ecos
+
+
+def test_build_query_viewer_vs_user():
+    viewer_q = build_query(page_size=10, username=None)
+    assert "viewer {" in viewer_q
+    assert "affiliations: [OWNER]" in viewer_q
+
+    user_q = build_query(page_size=10, username="mardom")
+    assert 'user(login: "mardom")' in user_q
+    assert "ownerAffiliations: [OWNER]" in user_q

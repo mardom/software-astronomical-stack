@@ -59,7 +59,12 @@ PARENT_FIELDS_FRAGMENT = """
 """
 
 
-def build_query(page_size: int = 20, cursor: str | None = None, include_blobs: bool = True) -> str:
+def build_query(
+    page_size: int = 20,
+    cursor: str | None = None,
+    include_blobs: bool = True,
+    username: str | None = None,
+) -> str:
     after_clause = f', after: "{cursor}"' if cursor else ""
     if include_blobs:
         repo_fields = REPO_FIELDS_FRAGMENT
@@ -73,12 +78,21 @@ def build_query(page_size: int = 20, cursor: str | None = None, include_blobs: b
           defaultBranchRef { name }
         """
         parent_fields = repo_fields
+
+    if username:
+        escaped_user = username.replace('"', '\\"')
+        root_field = f'user(login: "{escaped_user}")'
+        affiliation_arg = "ownerAffiliations: [OWNER]"
+    else:
+        root_field = "viewer"
+        affiliation_arg = "affiliations: [OWNER]"
+
     return f"""
     {{
-      viewer {{
+      {root_field} {{
         login
         repositories(
-          affiliations: [OWNER],
+          {affiliation_arg},
           privacy: PUBLIC,
           first: {page_size}{after_clause},
           orderBy: {{field: UPDATED_AT, direction: DESC}}
@@ -112,19 +126,27 @@ def _run_gh_graphql(query: str) -> dict[str, Any]:
     return payload
 
 
-def _fetch_page_with_retry(page_size: int, cursor: str | None) -> dict[str, Any]:
+def _fetch_page_with_retry(
+    page_size: int,
+    cursor: str | None,
+    username: str | None = None,
+) -> dict[str, Any]:
     last_err: Exception | None = None
     for attempt in range(4):
         try:
-            return _run_gh_graphql(build_query(page_size=page_size, cursor=cursor, include_blobs=True))
+            return _run_gh_graphql(
+                build_query(page_size=page_size, cursor=cursor, include_blobs=True, username=username)
+            )
         except Exception as exc:  # noqa: BLE001
             last_err = exc
             time.sleep(2 ** attempt)
     # Fallback: smaller page or metadata-only if a repo has enormous blob payloads
     if page_size > 5:
-        return _fetch_page_with_retry(page_size=5, cursor=cursor)
+        return _fetch_page_with_retry(page_size=5, cursor=cursor, username=username)
     try:
-        return _run_gh_graphql(build_query(page_size=page_size, cursor=cursor, include_blobs=False))
+        return _run_gh_graphql(
+            build_query(page_size=page_size, cursor=cursor, include_blobs=False, username=username)
+        )
     except Exception as exc:  # noqa: BLE001
         raise RuntimeError(f"Failed fetching page after retries: {last_err}; fallback: {exc}") from exc
 
@@ -144,6 +166,7 @@ def harvest_github(
     fresh: bool = False,
     limit: int | None = None,
     page_size: int = 20,
+    username: str | None = None,
     progress_cb: Any | None = None,
 ) -> dict[str, Any]:
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -157,7 +180,7 @@ def harvest_github(
     cursor: str | None = None
     fetched = 0
     seen_names: set[str] = set()
-    viewer_login = "mardom"
+    viewer_login = username or "mardom"
 
     if state_path.exists() and jsonl_path.exists():
         state = json.loads(state_path.read_text(encoding="utf-8"))
@@ -192,10 +215,10 @@ def harvest_github(
                     break
                 current_page_size = min(page_size, remaining)
 
-            payload = _fetch_page_with_retry(page_size=current_page_size, cursor=cursor)
-            viewer = payload["data"]["viewer"]
-            viewer_login = viewer["login"]
-            repos_conn = viewer["repositories"]
+            payload = _fetch_page_with_retry(page_size=current_page_size, cursor=cursor, username=username)
+            account_data = payload["data"]["user"] if username else payload["data"]["viewer"]
+            viewer_login = account_data["login"]
+            repos_conn = account_data["repositories"]
             total_count = repos_conn["totalCount"]
             page_info = repos_conn["pageInfo"]
 

@@ -30,8 +30,9 @@ def main() -> None:
 @click.option("--fresh", is_flag=True, help="Discard previous raw snapshot and harvest from scratch.")
 @click.option("--limit", type=int, default=None, help="Maximum repositories to harvest.")
 @click.option("--page-size", type=int, default=20, help="GraphQL page size.")
-def harvest(fresh: bool, limit: int | None, page_size: int) -> None:
-    """Harvest public repositories for the authenticated GitHub user."""
+@click.option("--user", type=str, default=None, help="Target GitHub login (uses user(login:) instead of viewer).")
+def harvest(fresh: bool, limit: int | None, page_size: int, user: str | None) -> None:
+    """Harvest public repositories for a GitHub user (defaults to authenticated viewer)."""
     root = _find_repo_root()
     raw_dir = root / "data" / "raw"
 
@@ -43,6 +44,7 @@ def harvest(fresh: bool, limit: int | None, page_size: int) -> None:
         fresh=fresh,
         limit=limit,
         page_size=page_size,
+        username=user,
         progress_cb=_progress,
     )
     click.echo(json.dumps(result, indent=2))

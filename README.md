@@ -74,6 +74,17 @@ uv run astro-stack-mcp
 
 ---
 
+## Automated Monthly Census
+
+A scheduled GitHub Actions workflow ([`.github/workflows/refresh-census.yml`](.github/workflows/refresh-census.yml)) automatically scans `mardom`'s public repositories on the **1st of every month at 04:00 UTC** using the built-in `GITHUB_TOKEN` (no extra PAT required):
+1. Runs `astro-stack harvest --fresh --user mardom` to discover newly created or forked public repositories.
+2. Rebuilds and validates `data/catalog.json`, then runs the `pytest` suite.
+3. Commits any updates to `main` and automatically triggers GitHub Pages redeployment.
+
+You can also trigger an immediate refresh anytime from the **Actions** tab → **Monthly GitHub Census Refresh** → **Run workflow**.
+
+---
+
 ## Contributing
 
 We welcome contributions from the astronomical software community! You can:
